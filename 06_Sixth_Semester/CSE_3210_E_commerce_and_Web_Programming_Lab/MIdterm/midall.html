@@ -1,0 +1,657 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Defines the character encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sets the title displayed in the browser tab -->
+    <title>HTML and CSS Practice</title>
+
+    <!-- Imports Bootstrap CSS from a CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Internal CSS: styles written inside the HTML document -->
+    <style>
+
+        /* Styles every paragraph element */
+        p {
+            color: rgb(0, 0, 255);       /* Sets text color to blue */
+            background-color: aqua;      /* Sets background color */
+            background-image: url("bi.png"); /* Adds a background image */
+            background-repeat: no-repeat; /* Prevents image repetition */
+            background-position: center; /* Centers the background image */
+
+            font-family: Arial, sans-serif; /* Sets font type */
+            font-size: 10px;              /* Sets font size */
+            font-style: normal;            /* Normal, not italic */
+            font-weight: bold;             /* Makes text bold */
+            font-variant: normal;          /* Uses normal character style */
+            line-height: 1.5;               /* Sets line spacing */
+
+            text-align: justify;           /* Aligns text to both edges */
+            text-decoration: none;         /* Removes text decoration */
+            text-transform: capitalize;    /* Capitalizes each word */
+            text-indent: 50px;              /* Indents the first line */
+
+            border-width: 2px;              /* Sets border thickness */
+            border-style: dashed;           /* Sets dashed border style */
+            border-color: red;              /* Sets border color */
+            border: 2px solid red;          /* Shorthand overrides the previous border */
+            border-radius: 10px;            /* Rounds the corners */
+            padding: 10px;                  /* Adds space inside the border */
+        }
+
+        /* Class selector: applies to elements with class="paragraph" */
+        .paragraph {
+            color: green;
+        }
+
+        /* Group selector: styles h1, h2, and h3 together */
+        h1, h2, h3 {
+            color: red;
+            font-size: 20px;
+        }
+
+        /* ID selector: applies to the element with id="heading3" */
+        #heading3 {
+            color: blue;
+            font-size: 45px;
+        }
+
+        /* Styles unordered lists */
+        ul {
+            list-style-type: decimal; /* Uses numbered list markers */
+            list-style-image: none;    /* Does not use an image as marker */
+        }
+
+        /* Styles a link that has not been visited */
+        a:link {
+            text-decoration: none;
+            color: blueviolet;
+        }
+
+        /* Styles a link when the mouse pointer is over it */
+        a:hover {
+            background-color: #f71e1e;
+            color: white;
+        }
+
+        /* Styles a link while it is being clicked */
+        a:active {
+            background-color: blue;
+            color: white;
+        }
+
+        /* Styles a link that has already been visited */
+        a:visited {
+            color: black;
+        }
+
+        /* Combines adjacent table borders into single borders */
+        table {
+            border-collapse: collapse;
+        }
+
+        /* Applies a blue border to tables and their cells */
+        table, th, td {
+            border: 3px solid blue;
+        }
+
+        /* Styles table heading cells */
+        th {
+            background-color: rgb(248, 217, 217);
+        }
+
+        /* Styles normal table data cells */
+        td {
+            text-align: center;
+            color: red;
+        }
+
+        /* Changes the background when hovering over a row */
+        tr:hover {
+            background-color: blanchedalmond;
+        }
+
+        /* Gives even-numbered rows a different background */
+        tr:nth-child(even) {
+            background-color: aquamarine;
+        }
+
+        /* Box model example */
+        #div {
+            border: 1px solid blue; /* Border around the box */
+            width: 100px;           /* Content width */
+            height: 100px;          /* Content height */
+
+            margin-left: 30px;      /* Space outside on the left */
+            margin-top: 20px;       /* Space outside on the top */
+            margin-bottom: 10px;    /* Space outside on the bottom */
+            margin-right: 20px;     /* Space outside on the right */
+
+            padding: 20px;          /* Space between content and border */
+            overflow: auto;         /* Shows scrollbars only when needed */
+            overflow-x: scroll;     /* Enables horizontal scrolling */
+            overflow-y: scroll;     /* Enables vertical scrolling */
+        }
+
+        /* Fixed positioning: stays in the same screen position while scrolling */
+        div#fixed {
+            position: fixed;
+            bottom: 10px;            /* Distance from bottom of viewport */
+            right: 10px;             /* Distance from right of viewport */
+            width: 250px;
+            max-height: 180px;
+            overflow: auto;
+            border: 3px solid #73AD21;
+            z-index: 10;             /* Controls stacking order */
+            background-color: beige;
+            padding: 10px;
+        }
+
+        /* Styles the floating-box examples */
+        .fb {
+            height: 100px;
+            width: 100px;
+            margin: 10px;
+            border: 1px solid red;
+            display: none; /* Hides the boxes */
+        }
+
+        /* Relative positioning: keeps the element in normal document flow */
+        div.relative {
+            position: relative;
+            width: 400px;
+            height: 200px;
+            border: 3px solid green;
+            padding: 10px;
+            margin: 20px;
+        }
+
+        /* Absolute positioning: positions the box relative to its positioned ancestor */
+        div.absolute {
+            position: absolute;
+            top: 80px;
+            right: 0;
+            width: 200px;
+            height: 100px;
+            border: 3px solid red;
+            padding: 5px;
+        }
+
+        /* General page spacing */
+        body {
+            padding: 20px;
+            padding-bottom: 220px;
+        }
+
+        /* Adds spacing around each demonstration section */
+        .section {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Limits the width of the registration form */
+        .practice-form {
+            max-width: 500px;
+        }
+
+        /* Responsive CSS for smaller screens */
+        @media (max-width: 500px) {
+            div.relative {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            div.absolute {
+                width: 50%;
+            }
+
+            #heading3 {
+                font-size: 32px;
+            }
+
+            div#fixed {
+                width: 180px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main heading of the webpage -->
+    <h1>HTML and CSS Practice</h1>
+
+    <!-- ================= BOOTSTRAP COMPONENTS ================= -->
+    <div class="section">
+        <h2>Bootstrap Components</h2>
+
+        <!-- Bootstrap alert component -->
+        <div style="width: 50%; max-width: 100%;">
+            <div class="alert alert-primary" role="alert">
+                A simple primary alert — check it out!
+            </div>
+
+            <!-- Bootstrap primary button -->
+            <button type="button" class="btn btn-primary">
+                Primary
+            </button>
+
+            <!-- Bootstrap dropdown menu -->
+            <div class="dropdown mt-3">
+                <!-- data-bs-toggle="dropdown" activates the dropdown -->
+                <button class="btn btn-secondary dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                    Dropdown button
+                </button>
+
+                <!-- Items displayed when the dropdown opens -->
+                <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Action</a></li>
+                    <li><a class="dropdown-item" href="#">Another action</a></li>
+                    <li><a class="dropdown-item" href="#">Something else here</a></li>
+                </ul>
+            </div>
+
+            <!-- Bootstrap form using the grid system -->
+            <form class="row g-3 mt-2">
+
+                <!-- Two columns on medium or larger screens -->
+                <div class="col-md-6">
+                    <label for="inputEmail4" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="inputEmail4">
+                </div>
+
+                <div class="col-md-6">
+                    <label for="inputPassword4" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="inputPassword4">
+                </div>
+
+                <!-- Full-width address input -->
+                <div class="col-12">
+                    <label for="inputAddress" class="form-label">Address</label>
+                    <input type="text" class="form-control"
+                           id="inputAddress" placeholder="1234 Main St">
+                </div>
+
+                <div class="col-12">
+                    <label for="inputAddress2" class="form-label">Address 2</label>
+                    <input type="text" class="form-control"
+                           id="inputAddress2"
+                           placeholder="Apartment, studio, or floor">
+                </div>
+
+                <!-- City input -->
+                <div class="col-md-6">
+                    <label for="inputCity" class="form-label">City</label>
+                    <input type="text" class="form-control" id="inputCity">
+                </div>
+
+                <!-- Dropdown for selecting a state -->
+                <div class="col-md-4">
+                    <label for="inputState" class="form-label">State</label>
+                    <select id="inputState" class="form-select">
+                        <option selected>Choose...</option>
+                        <option>Dhaka</option>
+                        <option>Rajshahi</option>
+                    </select>
+                </div>
+
+                <!-- Postal or ZIP code input -->
+                <div class="col-md-2">
+                    <label for="inputZip" class="form-label">Zip</label>
+                    <input type="text" class="form-control" id="inputZip">
+                </div>
+
+                <!-- Checkbox with a label -->
+                <div class="col-12">
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox" id="gridCheck">
+                        <label class="form-check-label" for="gridCheck">
+                            Check me out
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit button -->
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">
+                        Sign in
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= HEADINGS AND PARAGRAPHS ================= -->
+    <div class="section">
+
+        <!-- HTML heading levels -->
+        <h1>Heading 1</h1>
+        <h2>Heading 2</h2>
+        <h3>Heading 3</h3>
+
+        <!-- Demonstrates an ID selector -->
+        <h3 id="heading3">Heading 3-2</h3>
+
+        <!-- Paragraph styled by the p selector -->
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Ad commodi quas distinctio consectetur explicabo aspernatur
+            esse labore quia ipsa tempore tempora itaque, provident
+            excepturi et? Quidem expedita soluta optio laudantium.
+        </p>
+
+        <!-- Paragraph styled by the paragraph class -->
+        <p class="paragraph">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Ad commodi quas distinctio consectetur explicabo aspernatur
+            esse labore quia ipsa tempore tempora itaque, provident
+            excepturi et? Quidem expedita soluta optio laudantium.
+        </p>
+
+        <p class="paragraph">
+            This paragraph also uses the paragraph class.
+        </p>
+
+        <!-- Inline CSS overrides the paragraph text color -->
+        <p style="color: blue;">
+            This paragraph uses inline CSS to set its text color to blue.
+        </p>
+    </div>
+
+    <!-- ================= LISTS AND LINKS ================= -->
+    <div class="section">
+        <h2>Lists and Links</h2>
+
+        <!-- An unordered list styled with decimal markers by CSS -->
+        <ul>
+            <li>Coffee</li>
+            <li>Tea</li>
+            <li>Coca Cola</li>
+        </ul>
+
+        <!-- Opens the external website in a new tab -->
+        <a href="https://www.w3schools.com/cssref/tryit.php?filename=trycss_list-style-image"
+           target="_blank" rel="noopener noreferrer">
+            This is a link
+        </a>
+
+        <br><br>
+
+        <!-- Displays an image; src must point to an existing file -->
+        <img src="../img/sc.png" alt="Example image" height="50">
+    </div>
+
+    <!-- ================= TABLE EXAMPLES ================= -->
+    <div class="section">
+        <h2>Student Information Table</h2>
+
+        <!-- Table with three columns -->
+        <table width="50%">
+            <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Mobile</th>
+            </tr>
+
+            <tr>
+                <td>Mr A</td>
+                <td>112233</td>
+                <td>0171077777</td>
+            </tr>
+
+            <tr>
+                <td>Mr B</td>
+                <td>445566</td>
+                <td>0191077777</td>
+            </tr>
+
+            <tr>
+                <td>Mr B</td>
+                <td>445566</td>
+                <td>0191077777</td>
+            </tr>
+
+            <tr>
+                <td>Mr B</td>
+                <td>445566</td>
+                <td>0191077777</td>
+            </tr>
+        </table>
+
+        <br><br>
+
+        <!-- Table with two columns: heading and value -->
+        <h2>Student Details Table</h2>
+
+        <table width="50%">
+            <tr>
+                <th>Name</th>
+                <td>Mr A</td>
+            </tr>
+
+            <tr>
+                <th>ID</th>
+                <td>564564564</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ================= HTML REGISTRATION FORM ================= -->
+    <div class="section">
+        <h2>Student Registration Form</h2>
+
+        <!-- POST sends form data to the server.
+             A backend is required to process the submitted information. -->
+        <form class="practice-form"
+              action=""
+              method="POST"
+              enctype="multipart/form-data">
+
+            <!-- Text input with a required validation rule -->
+            <label for="fname">Name:</label><br>
+            <input type="text" id="fname" name="fname"
+                   value="Mr" required><br><br>
+
+            <!-- Hidden input: submitted but not displayed on the page -->
+            <input type="hidden" name="lname" value="A">
+
+            <!-- Email input with browser validation -->
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email"
+                   placeholder="Email" required><br><br>
+
+            <!-- Telephone input -->
+            <label for="mobile">Mobile:</label><br>
+            <input type="tel" id="mobile" name="mobile"><br><br>
+
+            <!-- Date picker -->
+            <label for="dob">DOB:</label><br>
+            <input type="date" id="dob" name="dob"><br><br>
+
+            <!-- Password input hides the typed characters -->
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password"><br><br>
+
+            <!-- Radio buttons allow one gender option to be selected -->
+            Gender:<br>
+
+            <input type="radio" id="male" name="gender"
+                   value="Male" checked>
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender"
+                   value="Female">
+            <label for="female">Female</label><br><br>
+
+            <!-- Checkboxes allow multiple courses to be selected -->
+            Courses:<br>
+
+            <input type="checkbox" id="cse3210"
+                   name="cr[]" value="CSE 3210" checked>
+            <label for="cse3210">CSE 3210</label>
+
+            <input type="checkbox" id="cse3209"
+                   name="cr[]" value="CSE 3209">
+            <label for="cse3209">CSE 3209</label><br><br>
+
+            <!-- File input lets the user choose a document -->
+            <label for="document">Document:</label><br>
+            <input type="file" id="document" name="document"><br><br>
+
+            <!-- Textarea allows multiple lines of text -->
+            <label for="address">Address:</label><br>
+            <textarea id="address" name="address"
+                      rows="5" cols="30"></textarea><br><br>
+
+            <!-- Select element creates a dropdown list -->
+            <label for="dist">District:</label><br>
+
+            <select id="dist" name="dist">
+                <option value="">Select your district</option>
+                <option value="raj">Rajshahi</option>
+                <option value="dha">Dhaka</option>
+            </select><br><br>
+
+            <!-- Reset clears the form to its initial values -->
+            <input type="reset" value="Clear">
+
+            <!-- Submit sends the form data -->
+            <input type="submit" name="sub" value="Add">
+        </form>
+    </div>
+
+    <!-- ================= BOX MODEL ================= -->
+    <div class="section">
+        <h2>CSS Box Model</h2>
+
+        <!-- Demonstrates content, padding, border, and margin -->
+        <div id="div">
+            Box model example
+        </div>
+    </div>
+
+    <!-- ================= FIXED POSITIONING ================= -->
+    <!-- This box stays near the bottom-right of the viewport -->
+    <div id="fixed">
+        <strong>Fixed Position Example</strong><br>
+
+        Lorem ipsum dolor sit amet consectetur adipisicing elit.
+        Dolores vel adipisci magni a optio accusantium sunt omnis
+        modi natus in vitae qui odit.
+    </div>
+
+    <!-- ================= DISPLAY PROPERTY ================= -->
+    <div class="section">
+        <h2>Floating Box Examples</h2>
+
+        <!-- All six boxes are hidden because .fb uses display: none -->
+        <div class="fb">Floating box 1</div>
+        <div class="fb">Floating box 2</div>
+        <div class="fb">Floating box 3</div>
+        <div class="fb">Floating box 4</div>
+        <div class="fb">Floating box 5</div>
+        <div class="fb">Floating box 6</div>
+
+        <p>
+            The boxes use display: none, so they are hidden.
+        </p>
+    </div>
+
+    <!-- ================= RELATIVE AND ABSOLUTE POSITIONING ================= -->
+    <div class="section">
+        <h2>CSS Positioning</h2>
+
+        <!-- The relative element establishes a positioning context -->
+        <div class="relative">
+            This div element has position: relative.
+
+            <!-- Positioned 80px from the top and 0px from the right -->
+            <div class="absolute">
+                This div element has position: absolute.
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ADDITIONAL TABLE AND FORM ================= -->
+    <!-- These examples are retained from the third HTML document -->
+    <div class="section">
+        <h2>Additional Table Example</h2>
+
+        <table width="50%">
+            <tr>
+                <th>Name</th>
+                <th>ID</th>
+                <th>Mobile</th>
+            </tr>
+
+            <tr>
+                <td>Mr A</td>
+                <td>112233</td>
+                <td>0171077777</td>
+            </tr>
+
+            <tr>
+                <td>Mr B</td>
+                <td>445566</td>
+                <td>0191077777</td>
+            </tr>
+        </table>
+
+        <br><br>
+
+        <!-- Another two-column table -->
+        <table width="50%">
+            <tr>
+                <th>Name</th>
+                <td>Mr A</td>
+            </tr>
+
+            <tr>
+                <th>ID</th>
+                <td>564564564</td>
+            </tr>
+        </table>
+
+        <br><br>
+
+        <!-- Additional form with separate field names -->
+        <h2>Additional Form</h2>
+
+        <form action="" method="POST" enctype="multipart/form-data">
+
+            <label for="extraName">Name:</label><br>
+            <input type="text" id="extraName"
+                   name="fname2" value="Mr"><br><br>
+
+            <label for="extraEmail">Email:</label><br>
+            <input type="email" id="extraEmail"
+                   name="email2" placeholder="Email"><br><br>
+
+            <label for="extraMobile">Mobile:</label><br>
+            <input type="tel" id="extraMobile"
+                   name="mobile2"><br><br>
+
+            <!-- Reset and submit controls -->
+            <input type="reset" value="Clear">
+            <input type="submit" name="sub2" value="Add">
+        </form>
+    </div>
+
+    <!-- Bootstrap JavaScript bundle enables interactive components,
+         including the dropdown menu. -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
