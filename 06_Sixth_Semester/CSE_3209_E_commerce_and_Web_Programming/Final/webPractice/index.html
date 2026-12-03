@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Skyline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> Skyline</a>
+
+    <nav class="topnav">
+        <a class="active" href="index.html">🏠 Home</a>
+        <a href="#">ℹ️ About</a>
+        <a href="#">🧰 Services</a>
+        <a href="#">✉️ Contact</a>
+    </nav>
+
+    <form class="search" action="#" method="get">
+        <span>🔍</span>
+        <input type="search" name="q" placeholder="Search...">
+    </form>
+
+    <div class="avatar" title="Guest">👤</div>
+</header>
+
+<div class="shell">
+    <aside class="sidebar">
+        <nav class="sidenav">
+            <a class="active" href="index.html">🏠 Home</a>
+            <a href="#">📊 Analytics</a>
+            <a href="#">📄 Reports</a>
+            <a href="#">⚙️ Settings</a>
+            <a href="login.php">🚪 Logout</a>
+        </nav>
+        <p class="quote">“Build Better,<br>Dream Bigger.”</p>
+    </aside>
+
+    <main class="content">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Grow Your Ideas</h1>
+                <p>Turn your ideas into reality with our powerful tools and resources.</p>
+                <a class="btn btn-primary btn-sm" href="#">Explore More →</a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span>
+            </div>
+        </section>
+
+        <!-- Feature cards -->
+        <section class="features">
+            <article class="feature">
+                <div class="thumb c1">💡</div>
+                <div>
+                    <h3>Innovation</h3>
+                    <p>Stay ahead with new ideas.</p>
+                </div>
+            </article>
+            <article class="feature">
+                <div class="thumb c2">🌿</div>
+                <div>
+                    <h3>Productivity</h3>
+                    <p>Work smarter, not harder.</p>
+                </div>
+            </article>
+            <article class="feature">
+                <div class="thumb c3">👥</div>
+                <div>
+                    <h3>Community</h3>
+                    <p>Join our growing community.</p>
+                </div>
+            </article>
+            <article class="feature">
+                <div class="thumb c4">🎧</div>
+                <div>
+                    <h3>Support</h3>
+                    <p>We're here for you.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- Recent Activities -->
+        <section class="card">
+            <div class="card-head">
+                <h2>📋 Recent Activities</h2>
+                <a href="#">View All →</a>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>#</th><th>Activity</th><th>Date</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Completed Assignment</td>
+                        <td>2025-11-23</td>
+                        <td><span class="badge success">Success</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Uploaded File</td>
+                        <td>2025-11-22</td>
+                        <td><span class="badge info">Info</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>New Message</td>
+                        <td>2025-11-21</td>
+                        <td><span class="badge pending">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Login / Register -->
+        <section class="forms">
+            <div class="card form-card">
+                <h2>🔒 Login</h2>
+                <form action="login.php" method="post">
+                    <label class="field"><span>👤</span>
+                        <input type="text" name="identity" placeholder="Username or Email" required>
+                    </label>
+                    <label class="field"><span>🔑</span>
+                        <input type="password" name="password" placeholder="Password" required>
+                    </label>
+                    <button class="btn btn-primary btn-block" type="submit">Login</button>
+                </form>
+            </div>
+
+            <div class="card form-card">
+                <h2>👥 Register</h2>
+                <form action="register.php" method="post">
+                    <label class="field"><span>👤</span>
+                        <input type="text" name="name" placeholder="Full Name" required>
+                    </label>
+                    <label class="field"><span>✉️</span>
+                        <input type="email" name="email" placeholder="Email Address" required>
+                    </label>
+                    <label class="field"><span>🔑</span>
+                        <input type="password" name="password" placeholder="Password" minlength="6" required>
+                    </label>
+                    <button class="btn btn-purple btn-block" type="submit">Register</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
