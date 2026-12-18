@@ -15,9 +15,8 @@ import random
 import matplotlib.pyplot as plt
 
 
-# =====================================================================
 # Input helpers
-# =====================================================================
+
 def read_int(prompt, minimum=None, default=None):
     while True:
         raw = input(prompt).strip()
@@ -60,6 +59,7 @@ def header(title):
 # =====================================================================
 # MODULE 1 : CPU SCHEDULING
 # =====================================================================
+
 def merge_timeline(timeline):
     """Join consecutive slices that belong to the same process."""
     merged = []
@@ -99,7 +99,6 @@ def run_sjf(procs):
 
 
 def run_priority(procs):
-    # smaller number = higher priority
     return run_nonpreemptive(procs, key=lambda p: (p["pr"], p["at"], p["pid"]))
 
 
@@ -407,6 +406,7 @@ def module_memory():
 # =====================================================================
 # MODULE 3 : PAGE REPLACEMENT
 # =====================================================================
+
 def page_replacement(pages, frame_count, algo):
     frames = [None] * frame_count
     fifo_queue = deque()
@@ -602,6 +602,7 @@ def module_deadlock():
 # =====================================================================
 # MODULE 6 : FILE MANAGEMENT
 # =====================================================================
+
 def make_disk(size, occupied_ratio=0.2, seed=7):
     rnd = random.Random(seed)
     disk = [None] * size
@@ -741,9 +742,9 @@ def module_file_management():
     plot_disks(results)
 
 
-# =====================================================================
+
 # MAIN MENU
-# =====================================================================
+
 def main():
     modules = {
         1: ("CPU Scheduling", module_cpu_scheduling),
